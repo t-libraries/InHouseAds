@@ -7,6 +7,7 @@ import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -139,7 +140,16 @@ object InterstitialInHouseAds {
 
             if (overlayView != null) {
                 ViewCompat.setOnApplyWindowInsetsListener(overlayView) { v, insets ->
-                    val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                    // In landscape the camera cutout sits on the side, so keep content clear of it
+                    val isLandscape = v.resources.configuration.orientation ==
+                            Configuration.ORIENTATION_LANDSCAPE
+                    val insetTypes = if (isLandscape) {
+                        WindowInsetsCompat.Type.systemBars() or
+                                WindowInsetsCompat.Type.displayCutout()
+                    } else {
+                        WindowInsetsCompat.Type.systemBars()
+                    }
+                    val systemBars = insets.getInsets(insetTypes)
                     v.setPadding(
                         systemBars.left,
                         systemBars.top,

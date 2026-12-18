@@ -99,212 +99,269 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.5" />
 
+    <!--
+        Both columns take the height left under the top bar, up to the _sdp maximum. Every row
+        is sized by weight (weight = its ideal _sdp height), so on short screens all rows shrink
+        together and can never overlap. Texts auto-size down to fit their row.
+    -->
+
     <!-- ===== Left column: icon, title, play store badge ===== -->
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/iha_cardview"
-        android:layout_width="@dimen/_95sdp"
-        android:layout_height="@dimen/_95sdp"
+    <LinearLayout
+        android:id="@+id/iha_left_column"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_marginStart="@dimen/_15sdp"
-        android:elevation="@dimen/_5sdp"
-        app:cardBackgroundColor="@color/iha_white"
-        app:cardCornerRadius="@dimen/_10sdp"
-        app:layout_constraintBottom_toTopOf="@+id/titleText"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:clipChildren="false"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/iha_guideline_center"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/topLayout"
-        app:layout_constraintVertical_chainStyle="packed">
+        app:layout_constraintHeight_max="@dimen/_195sdp"
+        app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
-        <aglibs.loading.skeleton.layout.SkeletonConstraintLayout
-            android:id="@+id/skeletonLayout"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:clipToText="false"
-            app:customDuration="1200"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:shimmerBlurWidth="40dp"
-            app:shimmerStrokeWidth="50dp"
-            app:skeletonColor="#CACACA">
+            android:layout_height="0dp"
+            android:layout_weight="95"
+            android:clipChildren="false">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@android:color/transparent"
-                android:backgroundTint="@android:color/transparent" />
+            <androidx.cardview.widget.CardView
+                android:id="@+id/iha_cardview"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:elevation="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/iha_white"
+                app:cardCornerRadius="@dimen/_10sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="W,1:1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <aglibs.loading.skeleton.layout.SkeletonConstraintLayout
+                    android:id="@+id/skeletonLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:clipToText="false"
+                    app:customDuration="1200"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:shimmerBlurWidth="40dp"
+                    app:shimmerStrokeWidth="50dp"
+                    app:skeletonColor="#CACACA">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:backgroundTint="@android:color/transparent" />
 
 
-        </aglibs.loading.skeleton.layout.SkeletonConstraintLayout>
+                </aglibs.loading.skeleton.layout.SkeletonConstraintLayout>
+
+                <ImageView
+                    android:id="@+id/appIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/iha_iconholder"
+                    android:visibility="gone" />
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="8" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/titleText"
+            android:layout_width="@dimen/_140sdp"
+            android:layout_height="0dp"
+            android:layout_weight="50"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:text="Smart Transfer,\nCopy My Data"
+            android:textColor="@color/iha_black"
+            android:textSize="@dimen/_16sdp"
+            app:autoSizeMaxTextSize="@dimen/_16sdp"
+            app:autoSizeMinTextSize="@dimen/_5sdp"
+            app:autoSizeStepGranularity="0.5dp"
+            app:autoSizeTextType="uniform" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="7" />
 
         <ImageView
-            android:id="@+id/appIcon"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/iha_iconholder"
-            android:visibility="gone" />
+            android:id="@+id/iha_playstore_badge"
+            android:layout_width="@dimen/_115sdp"
+            android:layout_height="0dp"
+            android:layout_gravity="start"
+            android:layout_weight="35"
+            android:src="@drawable/iha_ic_playstoreicon_1" />
 
-    </androidx.cardview.widget.CardView>
-
-
-    <TextView
-        android:id="@+id/titleText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:layout_marginEnd="@dimen/_15sdp"
-        android:fontFamily="@font/poppins_medium"
-        android:gravity="start"
-        android:lines="2"
-        android:text="Smart Transfer,\nCopy My Data"
-        android:textColor="@color/iha_black"
-        android:textSize="@dimen/_22sdp"
-        app:layout_constraintBottom_toTopOf="@+id/iha_playstore_badge"
-        app:layout_constraintEnd_toStartOf="@+id/iha_guideline_center"
-        app:layout_constraintStart_toStartOf="@+id/iha_cardview"
-        app:layout_constraintTop_toBottomOf="@+id/iha_cardview" />
-
-    <ImageView
-        android:id="@+id/iha_playstore_badge"
-        android:layout_width="@dimen/_115sdp"
-        android:layout_height="@dimen/_35sdp"
-        android:layout_marginTop="@dimen/_7sdp"
-        android:layout_marginBottom="@dimen/_15sdp"
-        android:src="@drawable/iha_ic_playstoreicon_1"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/titleText"
-        app:layout_constraintTop_toBottomOf="@+id/titleText" />
+    </LinearLayout>
 
     <!-- ===== Right column: headline, benefits, install button ===== -->
 
-    <TextView
-        android:id="@+id/headlineText"
+    <LinearLayout
+        android:id="@+id/iha_right_column"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_15sdp"
-        android:fontFamily="@font/poppins_medium"
-        android:gravity="start"
-        android:text="Transfer your valuable data from\nan old phone to new one"
-        android:textColor="#737375"
-        android:textSize="@dimen/_15sdp"
-        app:layout_constraintBottom_toTopOf="@+id/iha_constraintlayout"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/iha_guideline_center"
-        app:layout_constraintTop_toBottomOf="@+id/topLayout"
-        app:layout_constraintVertical_chainStyle="packed" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/iha_constraintlayout"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_25sdp"
-        android:layout_marginHorizontal="@dimen/_15sdp"
-        android:layout_marginTop="@dimen/_10sdp"
-        app:layout_constraintBottom_toTopOf="@+id/iha_constraintlayout1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/iha_guideline_center"
-        app:layout_constraintTop_toBottomOf="@+id/headlineText">
-
-        <ImageView
-            android:id="@+id/iha_imageview2"
-            android:layout_width="@dimen/_6sdp"
-            android:layout_height="@dimen/_6sdp"
-            android:src="@drawable/iha_ic_bullet_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/benifitOneText"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="#737375" />
-
-
-        <TextView
-            android:id="@+id/benifitOneText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="start"
-            android:lines="1"
-            android:text="Data transfer without cables"
-            android:textColor="#737375"
-            android:textSize="@dimen/_11sdp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/iha_imageview2"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/iha_constraintlayout1"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_25sdp"
-        android:layout_marginHorizontal="@dimen/_15sdp"
-        android:layout_marginTop="@dimen/_4sdp"
-        app:layout_constraintBottom_toTopOf="@+id/installBtn"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/iha_guideline_center"
-        app:layout_constraintTop_toBottomOf="@+id/iha_constraintlayout">
-
-        <ImageView
-            android:id="@+id/iha_imageview21"
-            android:layout_width="@dimen/_6sdp"
-            android:layout_height="@dimen/_6sdp"
-            android:src="@drawable/iha_ic_bullet_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/benifitTwoText"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="#737375" />
-
-
-        <TextView
-            android:id="@+id/benifitTwoText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="start"
-            android:lines="1"
-            android:text="Data transfer without cables"
-            android:textColor="#737375"
-            android:textSize="@dimen/_11sdp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/iha_imageview21"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/installBtn"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_35sdp"
-        android:layout_marginHorizontal="@dimen/_15sdp"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:layout_marginBottom="@dimen/_15sdp"
-        android:background="@drawable/iha_insbutton_ripple"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/iha_guideline_center"
-        app:layout_constraintTop_toBottomOf="@+id/iha_constraintlayout1">
+        app:layout_constraintHeight_max="@dimen/_162sdp"
+        app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_semibold"
-            android:text="Install"
-            android:textAllCaps="true"
-            android:textColor="@color/iha_white"
-            android:textSize="@dimen/_13sdp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/headlineText"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="48"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:maxLines="3"
+            android:text="Transfer your valuable data from\nan old phone to new one"
+            android:textColor="#737375"
+            android:textSize="@dimen/_15sdp"
+            app:autoSizeMaxTextSize="@dimen/_15sdp"
+            app:autoSizeMinTextSize="@dimen/_5sdp"
+            app:autoSizeStepGranularity="0.5dp"
+            app:autoSizeTextType="uniform" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="10" />
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/iha_constraintlayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="25">
 
+            <ImageView
+                android:id="@+id/iha_imageview2"
+                android:layout_width="@dimen/_6sdp"
+                android:layout_height="@dimen/_6sdp"
+                android:src="@drawable/iha_ic_bullet_bg"
+                app:tint="#737375"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/benifitOneText"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical|start"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Data transfer without cables"
+                android:textColor="#737375"
+                android:textSize="@dimen/_11sdp"
+                app:autoSizeMaxTextSize="@dimen/_11sdp"
+                app:autoSizeMinTextSize="@dimen/_5sdp"
+                app:autoSizeStepGranularity="0.5dp"
+                app:autoSizeTextType="uniform"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/iha_imageview2"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="4" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/iha_constraintlayout1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="25">
+
+            <ImageView
+                android:id="@+id/iha_imageview21"
+                android:layout_width="@dimen/_6sdp"
+                android:layout_height="@dimen/_6sdp"
+                android:src="@drawable/iha_ic_bullet_bg"
+                app:tint="#737375"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/benifitTwoText"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical|start"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Data transfer without cables"
+                android:textColor="#737375"
+                android:textSize="@dimen/_11sdp"
+                app:autoSizeMaxTextSize="@dimen/_11sdp"
+                app:autoSizeMinTextSize="@dimen/_5sdp"
+                app:autoSizeStepGranularity="0.5dp"
+                app:autoSizeTextType="uniform"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/iha_imageview21"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="15" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/installBtn"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="35"
+            android:background="@drawable/iha_insbutton_ripple">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Install"
+                android:textAllCaps="true"
+                android:textColor="@color/iha_white"
+                android:textSize="@dimen/_13sdp"
+                app:autoSizeMaxTextSize="@dimen/_13sdp"
+                app:autoSizeMinTextSize="@dimen/_5sdp"
+                app:autoSizeStepGranularity="0.5dp"
+                app:autoSizeTextType="uniform" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
