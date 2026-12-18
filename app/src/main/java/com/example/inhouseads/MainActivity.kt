@@ -47,6 +47,8 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
+        InterstitialInHouseAds.setisInHouseAdShowing(false)
+
         binding.apply {
 
             showinterBtn.setOnClickListener {
